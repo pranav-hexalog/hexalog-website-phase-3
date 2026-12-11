@@ -1,9 +1,11 @@
 import type {
   BrandLogo,
   ChainStage,
+  ChainSummary,
   Metric,
   SolutionFaq,
   WayStep,
+  WayArrival,
   comparison,
   finalCta,
   hero,
@@ -23,9 +25,11 @@ export type SolutionContent = {
   metrics: Metric[];
   comparison: typeof comparison;
   chainStages: ChainStage[];
+  chainSummary: ChainSummary;
   whyChoose: typeof whyChoose;
   oms: typeof oms;
   waySteps: WayStep[];
+  wayArrival: WayArrival;
   testimonials: typeof testimonials;
   faqs: SolutionFaq[];
   /** "Explore other solutions" cards (Enterprise + MSME only). */

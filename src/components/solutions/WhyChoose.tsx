@@ -33,10 +33,11 @@ export function WhyChoose({ data }: { data: typeof WhyChooseData }) {
         ))}
       </ul>
 
-      {/* Cloud band drifting behind the cards (Figma "Clouds under mission and vision"), Figma size; edges fade on wide screens. */}
+      {/* Cloud band drifting behind the cards (Figma "Clouds under mission and vision"). Spans wide screens and
+          fades out on all four sides, so it never shows a hard rectangular edge. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute top-[209px] left-1/2 h-[578px] w-[1451px] -translate-x-1/2 overflow-hidden min-[1452px]:[mask-image:linear-gradient(to_right,transparent,#000_12%,#000_88%,transparent)]"
+        className="pointer-events-none absolute top-[209px] left-1/2 h-[578px] w-[min(100vw,1920px)] min-w-[1451px] -translate-x-1/2 overflow-hidden [mask-composite:intersect] [mask-image:linear-gradient(to_bottom,transparent,#000_24%,#000_76%,transparent),linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]"
       >
         <div className="absolute inset-0 animate-[cloud-drift_16s_ease-in-out_infinite] motion-reduce:animate-none">
           <Image
@@ -44,8 +45,8 @@ export function WhyChoose({ data }: { data: typeof WhyChooseData }) {
             alt=""
             width={3000}
             height={1688}
-            sizes="1451px"
-            className="absolute top-[-41.21%] left-0 h-[141.25%] w-full max-w-none"
+            sizes="(min-width: 1452px) 100vw, 1451px"
+            className="absolute top-[-41.21%] left-0 h-[141.25%] w-full max-w-none object-cover"
           />
         </div>
       </div>

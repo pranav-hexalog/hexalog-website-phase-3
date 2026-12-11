@@ -4,8 +4,41 @@
  */
 
 /** Shapes match the props of RouteMapChain / HexalogWayFlight (src/components/immersive). */
-export type ChainStage = { label: string; sub: string; icon: string };
-export type WayStep = { num: string; title: string; duration: string; body: string };
+export type ChainStage = {
+  label: string;
+  sub: string;
+  icon: string;
+  /** Pin label under the stage name, e.g. "Shenzhen". */
+  place: string;
+  /** Tracking-card event once the shipment arrives: [what happened, where]. */
+  event: [string, string];
+  /** Proof line shown with the Hexalog mark while this stage is active. */
+  proof: string;
+};
+/** Closing screen of the route map ("Hexalog makes it all possible"). */
+export type ChainSummary = {
+  titleLines: [string, string];
+  sub: string;
+  primary: { label: string; href: string };
+  secondary: { label: string; href: string };
+};
+export type WayStep = {
+  num: string;
+  title: string;
+  duration: string;
+  body: string;
+  /** Proof line under the cockpit message (Hexalog Way flight). */
+  proof?: string;
+  /** Row on the cockpit's Hexalog OMS screen: [label, value once the step is done]. */
+  oms?: [string, string];
+};
+/** Closing panel once the freighter has landed in Mumbai. */
+export type WayArrival = {
+  titleLines: [string, string];
+  sub: string;
+  primary: { label: string; href: string };
+  secondary: { label: string; href: string };
+};
 
 const A = "/solutions";
 
@@ -113,16 +146,26 @@ export const comparison = {
 };
 
 /** Section 05 — immersive route map (stages also drive the static fallback card). */
+// Place names, events and the shipment are illustrative (prototype copy, TODO confirm).
+// Proof figures come from Hexalog's service-card copy.
 export const chainStages: ChainStage[] = [
-  { label: "Factory", sub: "Your supplier", icon: `${A}/chain/factory.svg` },
-  { label: "Consolidation", sub: "Supplier pickup", icon: `${A}/chain/consolidation.svg` },
-  { label: "Freight", sub: "Air · Sea · Express", icon: `${A}/chain/freight.svg` },
-  { label: "Customs", sub: "In-house licence", icon: `${A}/chain/customs.svg` },
-  { label: "Warehousing", sub: "Close to demand", icon: `${A}/chain/warehousing.svg` },
-  { label: "Value-add", sub: "Kitting · Labelling", icon: `${A}/chain/value-add.svg` },
-  { label: "Last mile", sub: "Doorstep, both ways", icon: `${A}/chain/last-mile.svg` },
-  { label: "Doorstep", sub: "Your customer", icon: `${A}/chain/doorstep.svg` },
+  { label: "Factory", sub: "Your supplier", icon: `${A}/chain/factory.svg`, place: "Shenzhen", event: ["Picked up from your supplier", "Shenzhen"], proof: "One contract from the factory gate onwards" },
+  { label: "Consolidation", sub: "Supplier pickup", icon: `${A}/chain/consolidation.svg`, place: "Shenzhen hub", event: ["Consolidated at hub", "Shenzhen"], proof: "Several suppliers, one consolidated shipment" },
+  { label: "Freight", sub: "Air · Sea · Express", icon: `${A}/chain/freight.svg`, place: "Yantian → Nhava Sheva", event: ["Departed by sea", "Yantian port"], proof: "80+ international trade corridors" },
+  { label: "Customs", sub: "In-house licence", icon: `${A}/chain/customs.svg`, place: "Nhava Sheva", event: ["Bill of entry filed · cleared", "Nhava Sheva"], proof: "Customs in-house, across 15+ regulatory frameworks" },
+  { label: "Warehousing", sub: "Close to demand", icon: `${A}/chain/warehousing.svg`, place: "Bhiwandi", event: ["Received and stocked", "Bhiwandi DC"], proof: "Up to 99.5% inventory accuracy" },
+  { label: "Value-add", sub: "Kitting · Labelling", icon: `${A}/chain/value-add.svg`, place: "Bhiwandi", event: ["Kitted and labelled", "Bhiwandi"], proof: "One inventory batch, market-ready for every channel" },
+  { label: "Last mile", sub: "Doorstep, both ways", icon: `${A}/chain/last-mile.svg`, place: "Mumbai", event: ["Out for delivery", "Mumbai"], proof: "97% on-time delivery across metro cities" },
+  { label: "Doorstep", sub: "Your customer", icon: `${A}/chain/doorstep.svg`, place: "Mumbai", event: ["Delivered · returns enabled", "Mumbai"], proof: "Returns picked up from the same door" },
 ];
+
+// TODO confirm the "1 contract / 1 invoice" claim before launch.
+export const chainSummary: ChainSummary = {
+  titleLines: ["Hexalog makes", "it all possible."],
+  sub: "Eight stages that usually mean eight vendors. With Hexalog, they run as one.",
+  primary: { label: "Get a quote for your lane", href: "#" },
+  secondary: { label: "Track a shipment", href: "#" },
+};
 
 export const whyChoose = {
   heading: "Why D2C brands ",
@@ -151,12 +194,20 @@ export const oms = {
 };
 
 /** Section 08 — immersive "The Hexalog Way" (copy from Figma v3). */
+// Proof lines and OMS rows are placeholder copy written for these steps (TODO confirm).
 export const hexalogWaySteps: WayStep[] = [
-  { num: "01", title: "Lane & cost audit", duration: "__ days", body: "We review a current lane end to end and show the landed cost against what you pay today." },
-  { num: "02", title: "Solution design & SLA", duration: "__ days", body: "We design the stages, routing and SLA for your volumes, with one named account team accountable for all of it." },
-  { num: "03", title: "Onboarding & system setup", duration: "__ days", body: "Your team gets OMS access, and we connect your ERP or work inside the OMS, whichever you prefer." },
-  { num: "04", title: "Go live & account review", duration: "Ongoing", body: "Shipments move on the agreed SLA, with regular account reviews against cost, time and exceptions." },
+  { num: "01", title: "Lane & cost audit", duration: "__ days", body: "We review a current lane end to end and show the landed cost against what you pay today.", proof: "80+ international trade corridors priced", oms: ["Lane audit", "Landed cost vs today ✓"] },
+  { num: "02", title: "Solution design & SLA", duration: "__ days", body: "We design the stages, routing and SLA for your volumes, with one named account team accountable for all of it.", proof: "One named team, one SLA", oms: ["SLA", "Freight · Customs · Last mile"] },
+  { num: "03", title: "Onboarding & system setup", duration: "__ days", body: "Your team gets OMS access, and we connect your ERP or work inside the OMS, whichever you prefer.", proof: "Every order in one OMS", oms: ["Systems", "OMS ✓   Store sync ✓"] },
+  { num: "04", title: "Go live & account review", duration: "Ongoing", body: "Shipments move on the agreed SLA, with regular account reviews against cost, time and exceptions.", proof: "Order-level tracking, supplier floor to doorstep", oms: ["Order #1001", "In transit · SZX → BOM"] },
 ];
+
+export const wayArrival: WayArrival = {
+  titleLines: ["Landed in Mumbai.", "Your first shipment moves."],
+  sub: "Hexalog makes it all possible, from your first quote to your customer's door.",
+  primary: { label: "Get a quote for your lane", href: "#" },
+  secondary: { label: "Talk to our team", href: "#" },
+};
 
 export type Testimonial = {
   brand: string;
@@ -166,6 +217,8 @@ export type Testimonial = {
   name: string;
   role: string;
   metric?: { value: string; label: string };
+  /** Logo position inside the brand card (Figma px); defaults to a 116px square at 12,9. */
+  logoBox?: { top: number; left: number; width: number; height: number };
   /** True while the quote is still placeholder copy. */
   placeholder?: boolean;
 };
@@ -179,11 +232,27 @@ const testimonialItems: Testimonial[] = [
         "“We launch new styles every week, so every delay impacts our business. Hexalog keeps our shipments moving with faster customs clearance, reliable delivery, and complete visibility across the supply chain.”",
       name: "Sumit Jasoria,",
       role: "Co-founder & CEO · NEWME",
-      metric: { value: "20.8%", label: "Faster customs clearance" },
     },
-    // TODO: real quotes for these brands aren't in Figma yet.
-    { brand: "DailyObjects", quote: "Testimonial coming soon.", name: "DailyObjects", role: "", placeholder: true },
-  { brand: "Frido", quote: "Testimonial coming soon.", name: "Frido", role: "", placeholder: true },
+    {
+      brand: "DailyObjects",
+      logo: `${A}/testimonials/dailyobjects-wordmark.png`,
+      logoBox: { top: 40, left: 22, width: 228, height: 46 },
+      video: { poster: `${A}/testimonials/video-dailyobjects.png`, href: "#" },
+      quote:
+        "“Managing multiple logistics partners was slowing us down. With Hexalog, we have one contract, predictable landed costs, and a single team managing our entire cross-border supply chain.”",
+      name: "Pankaj Garg,",
+      role: "Founder & CEO · DailyObjects",
+    },
+    {
+      brand: "Frido",
+      logo: `${A}/testimonials/frido-logo.png`,
+      logoBox: { top: 32, left: 24, width: 116, height: 55 },
+      video: { poster: `${A}/testimonials/video-frido.png`, href: "#" },
+      quote:
+        "“Our China operations used to demand constant follow-ups. Today, Hexalog manages everything from origin pickup to warehouse delivery, giving us complete peace of mind.”",
+      name: "Ganesh Sonawane,",
+      role: "CEO · Frido",
+    },
 ];
 
 export const testimonials = {
@@ -233,9 +302,11 @@ export const d2cContent: import("./types").SolutionContent = {
   metrics,
   comparison,
   chainStages,
+  chainSummary,
   whyChoose,
   oms,
   waySteps: hexalogWaySteps,
+  wayArrival,
   testimonials,
   faqs,
   finalCta,

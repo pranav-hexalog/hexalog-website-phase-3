@@ -3,7 +3,7 @@
  * and "… / MSME … — v3" (40000162:4621). Figma truncates long text layers, so anything marked
  * TODO(copy) is a draft to replace with the final wording.
  */
-import { brandLogos, chainStages, comparison as d2cComparison, finalCta, hero as d2cHero, oms, whyChoose as d2cWhy } from "./d2c";
+import { brandLogos, chainStages, chainSummary, comparison as d2cComparison, wayArrival, finalCta, hero as d2cHero, oms, testimonials as d2cTestimonials, whyChoose as d2cWhy } from "./d2c";
 import type { Metric, WayStep } from "./d2c";
 import type { SolutionContent } from "./types";
 
@@ -49,8 +49,6 @@ const waySteps: WayStep[] = [
   { num: "04", title: "Audit-ready archive", duration: "Ongoing", body: "Every declaration, certificate and SKU mapping is stored and ready for any audit." },
 ];
 
-const PROOF_PLACEHOLDER = { name: "Name needed", role: "", placeholder: true as const, quote: "Testimonial coming soon." };
-const proofItems = (brands: string[]) => brands.map((brand) => ({ brand, ...PROOF_PLACEHOLDER }));
 
 const customsFaqs = [
   "We already have a customs broker. Why should we switch to Hexalog?",
@@ -105,10 +103,12 @@ export const enterpriseContent: SolutionContent = {
     { title: "Returns restocked", body: "Processed on the same floor." },
   ]),
   chainStages: chain,
+  chainSummary,
   whyChoose: whyCards(["Why enterprise teams ", "choose Hexalog"]),
   oms,
   waySteps,
-  testimonials: { heading: ["What ", "enterprise teams", " say after a year on the network"], items: proofItems(["Enterprise brand 1", "Enterprise brand 2", "Enterprise brand 3"]) },
+  wayArrival,
+  testimonials: { heading: ["What ", "enterprise teams", " say after a year on the network"], items: d2cTestimonials.items },
   faqs: customsFaqs,
   explore: {
     heading: ["Not an enterprise shipper? Explore other", "solutions"],
@@ -143,10 +143,12 @@ export const msmeContent: SolutionContent = {
     { title: "Landed cost, held", body: "Quoted up front, no surprises." },
   ]),
   chainStages: chain,
+  chainSummary,
   whyChoose: whyCards(["Why MSMEs ", "choose Hexalog"]),
   oms,
   waySteps,
-  testimonials: { heading: ["Here’s what ", "MSME shippers", " have to say"], items: proofItems(["MSME brand 1", "MSME brand 2", "MSME brand 3"]) },
+  wayArrival,
+  testimonials: { heading: ["Here’s what ", "MSME shippers", " have to say"], items: d2cTestimonials.items },
   faqs: customsFaqs,
   explore: {
     heading: ["Not an MSME? Explore other", "solutions"],

@@ -25,6 +25,7 @@ export const companyLinks: NavLink[] = [
 export const resourceLinks: NavLink[] = [
   { label: "FAQs", href: "/faq" },
   { label: "Glossary", href: "/glossary" },
+  { label: "Blog", href: "/blog" },
   { label: "Terms of Service", href: "#" },
   { label: "Pricing & Refunds", href: "#" },
   { label: "Privacy Policy", href: "#" },
@@ -38,8 +39,8 @@ export const solutionLinks: NavLink[] = [
 ];
 
 export const primaryNav: NavItem[] = [
-  { kind: "menu", label: "Services", items: serviceLinks },
-  { kind: "menu", label: "Solutions", items: solutionLinks },
+  { kind: "menu", label: "Services", items: [{ label: "All services", href: "/all-services" }, ...serviceLinks] },
+  { kind: "menu", label: "Solutions", items: [{ label: "All solutions", href: "/all-solutions" }, ...solutionLinks] },
   { kind: "link", label: "Platform", href: "#" },
   { kind: "menu", label: "Resources", items: resourceLinks },
   { kind: "menu", label: "Company", items: companyLinks },

@@ -38,7 +38,7 @@ export function SolutionHero({ hero }: { hero: typeof HeroData }) {
             </li>
             <li aria-hidden className="text-deep-purple/35">/</li>
             <li>
-              <Link href="#" className="text-muted transition-colors hover:text-deep-purple">
+              <Link href="/all-solutions" className="text-muted transition-colors hover:text-deep-purple">
                 Solutions
               </Link>
             </li>

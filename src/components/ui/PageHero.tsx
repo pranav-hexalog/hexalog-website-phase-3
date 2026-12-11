@@ -9,6 +9,8 @@ type Illustration = {
   frame: { left: number; top: number; width: number; height: number };
   /** Crop of the source image inside the frame, as % of the frame (Figma values). */
   crop: { left: string; top: string; width: string; height: string };
+  /** Optional tilt in degrees (Figma rotation, e.g. the Blog browser card). */
+  rotate?: number;
   /** Yellow radial glow behind the illustration (432px circle). */
   glow: { left: number; top: number };
 };
@@ -77,7 +79,7 @@ export function PageHero({ breadcrumb, title, intro, illustration }: Props) {
               fetchPriority="high"
               sizes="(min-width: 1280px) 1250px, 120vw"
               className="absolute max-w-none"
-              style={{ left: crop.left, top: crop.top, width: crop.width, height: crop.height }}
+              style={{ left: crop.left, top: crop.top, width: crop.width, height: crop.height, rotate: illustration.rotate ? `${illustration.rotate}deg` : undefined }}
             />
           </div>
         </div>

@@ -294,10 +294,33 @@ export function createHifi(font: string) {
     ),
     false,
   );
-  // The prototype also painted asphalt + concrete textures here that this
-  // scene never uses. Skip the work but advance the RNG by the same number of
-  // calls (26000×5 + 40×5 + 16000×3) so everything after stays identical.
-  for (let i = 0; i < 178200; i++) r();
+  // The prototype also painted an asphalt texture here that the scene never
+  // uses. Skip the work but advance the RNG by the same number of calls
+  // (26000×5 + 40×5) so everything after stays identical.
+  for (let i = 0; i < 130200; i++) r();
+  const concrete = tex(
+    cv(512, 512, (g, w, h) => {
+      g.fillStyle = "#a9a4ae";
+      g.fillRect(0, 0, w, h);
+      for (let i = 0; i < 16000; i++) {
+        const v = (130 + r() * 70) | 0;
+        g.fillStyle = `rgba(${v},${v - 4},${v + 4},.35)`;
+        g.fillRect(r() * w, r() * h, 2, 2);
+      }
+      g.strokeStyle = "rgba(60,55,65,.35)";
+      g.lineWidth = 2;
+      for (let x = 0; x <= w; x += 128) {
+        g.beginPath();
+        g.moveTo(x, 0);
+        g.lineTo(x, h);
+        g.stroke();
+        g.beginPath();
+        g.moveTo(0, x);
+        g.lineTo(w, x);
+        g.stroke();
+      }
+    }),
+  );
   // tileable water normals (integer frequencies)
   const waterN = (() => {
     const W = 256;
@@ -1033,6 +1056,10 @@ export function createHifi(font: string) {
     textures,
     noiseN,
     waterN,
+    corrN,
+    concrete,
+    decal,
+    wheel,
     paint,
     mat,
     glass,

@@ -103,8 +103,11 @@ export function Testimonials({ data }: { data: typeof TestimonialsData }) {
                 className="pointer-events-none absolute top-[-3px] left-1/2 h-[306px] w-[386px] max-w-none -translate-x-1/2"
               />
               {t.logo && (
-                <span className="absolute top-[9px] left-3 size-[116px]">
-                  <Image src={t.logo} alt={`${t.brand} logo`} fill sizes="116px" className="object-cover" />
+                <span
+                  className="absolute"
+                  style={t.logoBox ?? { top: 9, left: 12, width: 116, height: 116 }}
+                >
+                  <Image src={t.logo} alt={`${t.brand} logo`} fill sizes="240px" className="object-contain object-left" />
                 </span>
               )}
               <div role="tablist" aria-label="Brands" className="relative flex flex-col">
@@ -144,7 +147,9 @@ export function Testimonials({ data }: { data: typeof TestimonialsData }) {
             className="relative isolate min-h-[480px] flex-1 overflow-hidden rounded-2xl bg-lavender lg:h-[600px]"
           >
             <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 opacity-65">
-              <div className="absolute top-[-97px] left-[113px] h-[578px] w-[570px] overflow-hidden">
+              {/* Figma "Clouds under mission and vision" ×2. The top one sits in the quote's content frame
+                  (x109 y98) at 113,−97 → 222,1 in the panel; both use the same image at 65% opacity. */}
+              <div className="absolute top-px left-[222px] h-[578px] w-[570px] overflow-hidden">
                 <Image src="/solutions/d2c/clouds-hero.png" alt="" width={3000} height={1688} sizes="1108px" className="absolute top-[-43.55%] left-[-90.7%] h-[107.9%] w-[194.28%] max-w-none" />
               </div>
               <div className="absolute bottom-0 left-0 h-[301px] w-full overflow-hidden">
@@ -159,7 +164,7 @@ export function Testimonials({ data }: { data: typeof TestimonialsData }) {
             <figure key={active} className="flex h-full animate-[fade-in_400ms_ease-out] flex-col gap-7 px-6 pt-24 pb-8 sm:px-12 lg:pt-[98px] lg:pr-12 lg:pb-[62px] lg:pl-[109px] motion-reduce:animate-none">
               <blockquote
                 className={`max-w-[600px] text-[22px] leading-[1.36] font-medium tracking-[-0.5px] sm:text-[28px] sm:leading-[38px] ${
-                  t.placeholder ? "text-muted italic" : "text-purple-cta"
+                  t.placeholder ? "text-muted italic" : "text-deep-purple"
                 }`}
               >
                 {t.quote}
@@ -171,12 +176,14 @@ export function Testimonials({ data }: { data: typeof TestimonialsData }) {
                 </figcaption>
               )}
 
-              {t.metric && (
+              {(t.metric || t.video) && (
                 <div className="mt-auto flex max-w-[636px] flex-wrap items-end justify-between gap-6">
-                  <p className="flex flex-col gap-1.5 text-purple-cta">
-                    <span className="font-display text-[44px] leading-[1.1] font-bold tracking-[-0.04em] sm:text-[58px]">{t.metric.value}</span>
-                    <span className="text-eyebrow">{t.metric.label}</span>
-                  </p>
+                  {t.metric && (
+                    <p className="flex flex-col gap-1.5 text-purple-cta">
+                      <span className="font-display text-[44px] leading-[1.1] font-bold tracking-[-0.04em] sm:text-[58px]">{t.metric.value}</span>
+                      <span className="text-eyebrow">{t.metric.label}</span>
+                    </p>
+                  )}
                   {t.video && <NotchedButton href={t.video.href}>Watch video</NotchedButton>}
                 </div>
               )}

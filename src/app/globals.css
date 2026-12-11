@@ -123,6 +123,21 @@
   }
 }
 
+/* Blog: Latest-articles carousel timer (active dot fills, then the slide advances). */
+@keyframes dot-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Hexalog Way "Scroll to take off" mouse-wheel hint. */
+@keyframes scroll-wheel {
+  50% {
+    transform: translateY(8px);
+    opacity: 0.3;
+  }
+}
+
 @keyframes fade-in {
   from {
     opacity: 0;
@@ -138,6 +153,26 @@
   }
   50% {
     transform: translateY(-10px);
+  }
+}
+
+/* Services: stacked cards rotate in from bottom-centre (scroll-driven; flat where unsupported). */
+@keyframes stack-rotate-in {
+  from {
+    transform: rotate(30deg) translateY(40px);
+  }
+  to {
+    transform: rotate(0) translateY(0);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .stack-card {
+      transform-origin: 50% 100%;
+      animation: stack-rotate-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 10%;
+    }
   }
 }
 

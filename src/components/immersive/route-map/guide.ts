@@ -17,8 +17,15 @@ const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2
  * @param way   the tall section
  * @param stage the sticky stage (its height defines the pinned scroll range)
  * @returns cleanup
+ * @param rest  rest points (p values); defaults to the route map's
+ * @param edge  no guiding within this distance of p = 0 and p = 1
  */
-export function attachScrollGuide(way: HTMLElement, stage: HTMLElement): () => void {
+export function attachScrollGuide(
+  way: HTMLElement,
+  stage: HTMLElement,
+  rest: readonly number[] = REST_POINTS,
+  edge: number = GUIDE_EDGE,
+): () => void {
   const reduced = window.matchMedia(REDUCED_MOTION);
   let idleTimer = 0;
   let tweenRaf = 0;
@@ -62,9 +69,9 @@ export function attachScrollGuide(way: HTMLElement, stage: HTMLElement): () => v
     if (tweening || pointerDown || touching || reduced.matches || document.hidden) return;
     const { top, len, p } = range();
     // Only while pinned, and never near the entry/exit edges.
-    if (p < GUIDE_EDGE || p > 1 - GUIDE_EDGE) return;
-    let best = REST_POINTS[0];
-    for (const r of REST_POINTS) if (Math.abs(r - p) < Math.abs(best - p)) best = r;
+    if (p < edge || p > 1 - edge) return;
+    let best = rest[0];
+    for (const r of rest) if (Math.abs(r - p) < Math.abs(best - p)) best = r;
     tweenTo(top + best * len);
   };
 

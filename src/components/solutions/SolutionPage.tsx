@@ -28,10 +28,10 @@ export function SolutionPage({ c }: { c: SolutionContent }) {
       <LogoRail title={c.logoRailTitle} logos={c.brandLogos} />
       <MetricsBar metrics={c.metrics} />
       <WayComparison data={c.comparison} />
-      <RouteMapChain stages={c.chainStages} />
+      <RouteMapChain stages={c.chainStages} summary={c.chainSummary} />
       <WhyChoose data={c.whyChoose} />
       <OmsShowcase data={c.oms} />
-      <HexalogWayFlight steps={c.waySteps} />
+      <HexalogWayFlight steps={c.waySteps} arrival={c.wayArrival} />
       <Testimonials data={c.testimonials} />
       {c.explore && <ExploreSolutions data={c.explore} />}
       <SolutionFaq faqs={c.faqs} cta={{ label: "Get a quote", href: "#" }} />

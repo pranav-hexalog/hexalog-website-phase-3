@@ -1,0 +1,23 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="180" height="228" viewBox="0 0 180 228" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Sheet" filter="url(#filter0_d_0_140)">
+<g clip-path="url(#clip0_0_140)">
+<path id="Vector" d="M20 16C20 13.8783 20.8429 11.8434 22.3431 10.3431C23.8434 8.84285 25.8783 8 28 8H132L160 36V188C160 190.122 159.157 192.157 157.657 193.657C156.157 195.157 154.122 196 152 196H28C25.8783 196 23.8434 195.157 22.3431 193.657C20.8429 192.157 20 190.122 20 188V16Z" fill="white"/>
+<path id="Vector_2" d="M132 8V28C132 30.1217 132.843 32.1566 134.343 33.6569C135.843 35.1571 137.878 36 140 36H160L132 8Z" fill="#FFD728"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_140" x="0" y="0" width="180" height="228" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feMorphology radius="4" operator="erode" in="SourceAlpha" result="effect1_dropShadow_0_140"/>
+<feOffset dy="12"/>
+<feGaussianBlur stdDeviation="12"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.15 0 0 0 0 0.07 0 0 0 0 0.3 0 0 0 0.22 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_140"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_140" result="shape"/>
+</filter>
+<clipPath id="clip0_0_140">
+<rect width="140" height="188" fill="white" transform="translate(20 8)"/>
+</clipPath>
+</defs>
+</svg>

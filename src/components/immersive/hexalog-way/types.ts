@@ -1,1 +1,1 @@
-export type WayStep = { num: string; title: string; duration: string; body: string };
+export type { WayArrival, WayStep } from "@/data/solutions/d2c";
