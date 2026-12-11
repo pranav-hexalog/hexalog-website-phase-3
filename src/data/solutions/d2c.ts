@@ -11,7 +11,7 @@ const A = "/solutions";
 
 export const hero = {
   breadcrumb: "D2C brands",
-  titleLines: ["Cross-border built for how", "D2C brands"] as const,
+  titleLines: ["Cross-border built for how", "D2C brands"] as readonly [string, string],
   highlight: "actually ship.",
   intro:
     "Small lots, fast cycles, channel-ready prep and returns — inbound from your suppliers and outbound to your customers, on one contract with order-level visibility in your own OMS.",
@@ -187,8 +187,8 @@ const testimonialItems: Testimonial[] = [
 ];
 
 export const testimonials = {
-  heading: ["Here’s what ", "200+ brands", " have to say"] as const,
-  items: testimonialItems,
+  heading: ["Here’s what ", "200+ brands", " have to say"] as readonly [string, string, string],
+  items: testimonialItems as Testimonial[],
 };
 
 const FAQ_PLACEHOLDER =
@@ -222,4 +222,21 @@ export const finalCta = {
   ] as [string, string],
   primary: { label: "Get a quote", href: "#" },
   secondary: { label: "Talk to our team", href: "#", icon: "/images/icons/phone.svg" },
+};
+
+export const d2cContent: import("./types").SolutionContent = {
+  slug: "d2c-brands",
+  name: "D2C brands",
+  hero,
+  logoRailTitle: "D2C brands shipping with Hexalog",
+  brandLogos,
+  metrics,
+  comparison,
+  chainStages,
+  whyChoose,
+  oms,
+  waySteps: hexalogWaySteps,
+  testimonials,
+  faqs,
+  finalCta,
 };

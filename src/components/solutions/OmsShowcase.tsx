@@ -70,7 +70,7 @@ export function OmsShowcase({ data }: { data: typeof OmsData }) {
       </h2>
 
       {/* pb = how long the finished stack stays pinned before the section scrolls away. */}
-      <div className="mt-12 pb-[20vh] lg:mt-[110px]">
+      <div className="mt-12 lg:mt-[110px]">
         {data.screens.map((screen, i) => (
           <Fragment key={i}>
           {/* Spacer, not margin: a sticky element's margin counts against its container, which
@@ -110,6 +110,8 @@ export function OmsShowcase({ data }: { data: typeof OmsData }) {
           </div>
           </Fragment>
         ))}
+        {/* Room below the last screen so it can pin like the others (padding wouldn't count). */}
+        <div aria-hidden className="h-[22vh]" />
       </div>
     </section>
   );
