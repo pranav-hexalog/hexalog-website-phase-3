@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
-import Image from "next/image";
 import Link from "next/link";
+import { CertificationCarousel } from "./CertificationCarousel";
 import {
   companyLinks,
   contact,
@@ -40,8 +40,8 @@ export function SiteFooter() {
     <footer className="relative overflow-hidden bg-white pt-14 lg:pt-[68px]">
       <div className="mx-auto w-full max-w-[1327px] px-5">
         {/* Row 1 — brand + certifications */}
-        <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
-          <Link href="/" aria-label="Hexalog home" className="relative ml-px block h-[70px] w-[316px] max-w-full shrink-0 lg:mt-[18px]">
+        <div className="flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between">
+          <Link href="/" aria-label="Hexalog home" className="relative ml-px block h-[70px] w-[316px] max-w-full shrink-0">
             <img src="/images/brand/footer-logo-mark.svg" alt="" className="absolute top-0 left-0 h-[70px] w-[61px]" />
             <img
               src="/images/brand/footer-logo-wordmark.svg"
@@ -57,16 +57,7 @@ export function SiteFooter() {
             </span>
           </Link>
 
-          <div className="relative w-full max-w-[935px] overflow-hidden">
-            <Image
-              src="/images/footer/certification-strip.png"
-              alt="Certifications and memberships: FFAI, JC Trans Premium, FIATA individual member, ISO 45001:2018, ISO 14001:2015, ISO 9001:2015, Global Logistics Alliance member, MoPSW certified"
-              width={1870}
-              height={213}
-              sizes="(min-width: 1024px) 935px, 100vw"
-              className="h-auto w-full min-w-[640px] lg:min-w-0"
-            />
-          </div>
+          <CertificationCarousel />
         </div>
 
         {/* Row 2 — legal entities + link columns */}

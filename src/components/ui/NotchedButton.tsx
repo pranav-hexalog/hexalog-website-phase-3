@@ -1,10 +1,21 @@
 import Link from "next/link";
 
-type Variant = "nav" | "cta";
+type Variant = "nav" | "cta" | "yellow";
 
 const variants: Record<
   Variant,
-  { width: number; bg: string; bgWidth: number; text: string; padding: string; divider: number; arrowBox: number; arrow: string; arrowSize: number }
+  {
+    width: number;
+    bg: string;
+    bgWidth: number;
+    text: string;
+    padding: string;
+    divider: number;
+    dividerColor: string;
+    arrowBox: number;
+    arrow: string;
+    arrowSize: number;
+  }
 > = {
   // Header "Get a quote" — 145 × 37, Geist Medium 13.
   nav: {
@@ -14,6 +25,7 @@ const variants: Record<
     text: "text-[13px] leading-[15.6px]",
     padding: "pl-[15.5px] pr-[13px]",
     divider: 104,
+    dividerColor: "bg-lavender",
     arrowBox: 14,
     arrow: "/images/icons/quote-arrow.svg",
     arrowSize: 8.14,
@@ -26,8 +38,22 @@ const variants: Record<
     text: "text-[14px] leading-[16.8px]",
     padding: "pl-[16.8px] pr-[15px]",
     divider: 116,
+    dividerColor: "bg-lavender",
     arrowBox: 16,
     arrow: "/images/icons/cta-arrow.svg",
+    arrowSize: 9.07,
+  },
+  // Yellow on dark sections (Solutions FAQ) — same 157 × 37 shape, purple text + arrow.
+  yellow: {
+    width: 157,
+    bg: "/images/icons/cta-button-bg-yellow.svg",
+    bgWidth: 171,
+    text: "text-[14px] leading-[16.8px] text-purple-cta",
+    padding: "pl-[16.8px] pr-[15px]",
+    divider: 116,
+    dividerColor: "bg-purple-cta",
+    arrowBox: 16,
+    arrow: "/images/icons/cta-arrow-purple.svg",
     arrowSize: 9.07,
   },
 };
@@ -63,11 +89,11 @@ export function NotchedButton({ href, children, variant = "cta", className = "" 
         <span
           key={top}
           aria-hidden
-          className="absolute h-1 w-px bg-lavender"
+          className={`absolute h-1 w-px ${v.dividerColor}`}
           style={{ left: v.divider, top }}
         />
       ))}
-      <span className={`relative flex w-full items-center justify-between font-medium whitespace-nowrap text-[#eee] ${v.padding} ${v.text}`}>
+      <span className={`relative flex w-full items-center justify-between font-medium whitespace-nowrap ${variant === "yellow" ? "" : "text-[#eee]"} ${v.padding} ${v.text}`}>
         {children}
         <span
           aria-hidden

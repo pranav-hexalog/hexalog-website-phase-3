@@ -30,11 +30,11 @@ export const resourceLinks: NavLink[] = [
   { label: "Privacy Policy", href: "#" },
 ];
 
-// TODO: Solutions menu items are not defined in the Figma file yet — placeholders.
+// TODO: only the D2C brands page is built so far; Enterprise/MSME designs exist in Figma (v3).
 export const solutionLinks: NavLink[] = [
-  { label: "Importers", href: "#" },
-  { label: "Exporters", href: "#" },
-  { label: "D2C brands", href: "#" },
+  { label: "D2C brands", href: "/solutions/d2c-brands" },
+  { label: "Enterprise", href: "#" },
+  { label: "MSME", href: "#" },
 ];
 
 export const primaryNav: NavItem[] = [

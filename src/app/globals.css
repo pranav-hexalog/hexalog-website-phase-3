@@ -84,11 +84,71 @@
   }
 }
 
+/*
+ * Yellow brush highlight behind part of a heading (hexalog.in "wr-swash").
+ * It draws in from the centre each time it's mounted.
+ */
+.wr-swash {
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 358.059 42.9848' preserveAspectRatio='none'%3E%3Cpath d='M0.492661 21.4924L357.567 21.4924' stroke='%23FFD728' stroke-width='32'/%3E%3C/svg%3E");
+  background-position: 50% center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  padding-block: 0.08em;
+  padding-inline: 0.16em;
+  animation: swash-in 380ms cubic-bezier(0.33, 1, 0.68, 1);
+}
+@keyframes swash-in {
+  from {
+    background-size: 0% 100%;
+  }
+}
+
+/* Solutions pages: logo-rail marquee (list rendered twice, so -50% loops seamlessly). */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Solutions pages: clouds drifting left ↔ right ("Why choose Hexalog"). */
+@keyframes cloud-drift {
+  0%,
+  100% {
+    transform: translateX(-24px);
+  }
+  50% {
+    transform: translateX(24px);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* Gentle hover once the Hexanaut has risen out of the clouds. */
+@keyframes hexu-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .collapsible {
     transition: none;
+  }
+  .wr-swash {
+    animation: none;
   }
 }

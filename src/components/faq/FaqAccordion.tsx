@@ -34,7 +34,8 @@ export function FaqAccordion({ item, open, onToggle, feedback, onFeedback }: Pro
           onClick={onToggle}
           className="flex w-full items-center gap-6 px-5 py-[18px] text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-purple-bright sm:px-6 sm:py-[22px]"
         >
-          <span className="flex-1 text-[17px] leading-[1.5] font-semibold text-deep-purple sm:text-[20px]">
+          <span className="flex-1 text-[17px] leading-[1.5] font-medium
+           text-deep-purple sm:text-[20px]">
             {item.question}
           </span>
           <span aria-hidden className="relative size-[14px] shrink-0 text-purple-cta">

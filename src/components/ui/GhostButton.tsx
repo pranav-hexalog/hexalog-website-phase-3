@@ -4,10 +4,12 @@ type Props = {
   href: string;
   children: React.ReactNode;
   className?: string;
+  /** Trailing icon (Figma: box icon by default, phone for "Talk to our team"). */
+  icon?: string;
 };
 
-/** Frosted lavender secondary button with the box icon ("See how it works"). */
-export function GhostButton({ href, children, className = "" }: Props) {
+/** Frosted lavender secondary button with a trailing icon ("See how it works", "Talk to our team"). */
+export function GhostButton({ href, children, className = "", icon = "/images/icons/box-icon.svg" }: Props) {
   return (
     <Link
       href={href}
@@ -15,7 +17,7 @@ export function GhostButton({ href, children, className = "" }: Props) {
     >
       {children}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/images/icons/box-icon.svg" alt="" aria-hidden className="size-4" />
+      <img src={icon} alt="" aria-hidden className="size-4" />
     </Link>
   );
 }
