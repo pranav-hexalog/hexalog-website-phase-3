@@ -22,6 +22,7 @@ export function FounderStack({ data }: { data: Data }) {
   const cards = useRef<(HTMLLIElement | null)[]>([]);
   const captions = useRef<(HTMLSpanElement | null)[]>([]);
   const quote = useRef<HTMLDivElement>(null);
+  const box = useRef<HTMLDivElement>(null);
   const lead = data.people[0];
 
   useEffect(() => {
@@ -37,6 +38,8 @@ export function FounderStack({ data }: { data: Data }) {
     const measure = () => {
       clear();
       geo = cards.current.map((c) => ({ left: c?.offsetLeft ?? 0, width: c?.offsetWidth ?? 0 }));
+      // Centre the pinned content on screen. A full-height pinned box would leave its empty half under the cards once the pin ends.
+      if (box.current) box.current.style.top = mq.matches ? `${Math.max(0, (innerHeight - box.current.offsetHeight) / 2)}px` : "";
     };
     const update = () => {
       raf = 0;
@@ -82,7 +85,7 @@ export function FounderStack({ data }: { data: Data }) {
     <section aria-labelledby="founders-heading" className="bg-lavender px-5">
       {/* Pin spacer: viewport + PIN px of scroll on desktop. */}
       <div ref={pin} className="relative lg:motion-safe:h-[calc(100svh+900px)]">
-        <div className="mx-auto flex max-w-[1200px] flex-col justify-center gap-14 py-16 lg:py-[120px] lg:motion-safe:sticky lg:motion-safe:top-0 lg:motion-safe:min-h-svh lg:motion-safe:py-10">
+        <div ref={box} className="mx-auto flex max-w-[1200px] flex-col gap-14 py-16 lg:py-[120px] lg:motion-safe:sticky lg:motion-safe:top-0 lg:motion-safe:py-10">
           <div className="mx-auto flex max-w-[560px] flex-col items-center gap-3 text-center">
             <h2 id="founders-heading" className="font-display text-[30px] leading-[1.2] font-bold tracking-[-0.04em] text-deep-purple sm:text-[40px]">
               {data.heading[0]}
@@ -94,7 +97,7 @@ export function FounderStack({ data }: { data: Data }) {
           <div className="relative flex flex-col lg:block">
             <figure
               ref={quote}
-              className="order-last flex items-start gap-2.5 max-lg:mt-10 lg:motion-safe:pointer-events-none lg:motion-safe:absolute lg:motion-safe:inset-y-0 lg:motion-safe:left-0 lg:motion-safe:w-[58%] lg:motion-safe:items-center lg:motion-safe:opacity-0 lg:motion-reduce:mt-10"
+              className="order-last grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-2.5 max-lg:mt-10 lg:motion-safe:pointer-events-none lg:motion-safe:absolute lg:motion-safe:inset-y-0 lg:motion-safe:left-0 lg:motion-safe:w-[58%] lg:motion-safe:content-center lg:motion-safe:opacity-0 lg:motion-reduce:mt-10"
             >
               <span aria-hidden className="pt-[0.28em] font-serif text-[56px] leading-[0.5] text-purple-cta/20 lg:text-[80px]">“</span>
               <span className="flex flex-col gap-6">
